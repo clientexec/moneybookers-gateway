@@ -7,6 +7,11 @@ class PluginMoneybookersCallback extends PluginCallback
     
     function processCallback()
     {
+        // Execute PluginCallback::processCallback() first
+        if (!parent::processCallback()) {
+            return;
+        }
+
         // ignore get requests
         if (!isset($_POST['transaction_id']) && !isset($_POST['status'])) {
             return;
